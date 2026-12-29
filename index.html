@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool definition builder and linter | agentictools</title>
+<meta name="description" content="Add parameters and get JSON Schema plus tool definitions in OpenAI and Anthropic formats. Paste existing ones to find mistakes.">
+<link rel="canonical" href="https://agentictools.github.io/">
+<meta property="og:title" content="Tool definition builder and linter">
+<meta property="og:description" content="Add parameters and get JSON Schema plus tool definitions in OpenAI and Anthropic formats. Paste existing ones to find mistakes.">
+<meta property="og:url" content="https://agentictools.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4d03f'/%3E%3Cpath d='M12 7q-4 0-4 4v2q0 3-3 3 3 0 3 3v2q0 4 4 4M20 7q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Tool definition builder</h1>
+<nav aria-label="Mode"><button type="button" id="mBuild" aria-pressed="true">Build</button><button type="button" id="mLint" aria-pressed="false">Check pasted JSON</button></nav></header>
+<main>
+<div id="build">
+<form id="form" autocomplete="off">
+<div class="f"><label for="name">Tool name</label><input id="name" type="text" spellcheck="false" autocapitalize="off" value="search_orders" aria-describedby="e-name"><p class="e" id="e-name"></p></div>
+<div class="f"><label for="description">What it does and when to use it</label><textarea id="description" rows="3" aria-describedby="e-description">Find a customer's past orders. Use this when someone asks about the status or contents of an order.</textarea><p class="e" id="e-description"></p></div>
+<h2>Parameters</h2>
+<div id="params"></div>
+<button type="button" id="add">Add a parameter</button>
+</form>
+<section id="output" aria-label="Output">
+<label for="format">Format</label>
+<select id="format"><option value="openaiChat">OpenAI, Chat Completions</option><option value="openaiResponses">OpenAI, Responses</option><option value="anthropic">Anthropic, Messages</option><option value="schema">JSON Schema only</option></select>
+<p id="status" role="status"></p>
+<pre id="json" tabindex="0" aria-label="Generated JSON"></pre>
+<button type="button" id="copy" class="main">Copy JSON</button>
+</section>
+</div>
+<div id="lint" hidden>
+<div><label for="paste">Paste one tool, a list of tools, or a request with a "tools" list</label><textarea id="paste" rows="20" spellcheck="false" autocapitalize="off"></textarea><button type="button" id="sample">Try one with mistakes</button></div>
+<div id="result" aria-live="polite"><p>Results show up here as you type.</p></div>
+</div>
+<section class="notes"><h2>Good to know</h2>
+<ul>
+<li>All three provider formats carry the same schema. Only the wrapper changes.</li>
+<li>Models read descriptions to choose a tool and fill it in, so say what each value means and give its format.</li>
+<li>A definition doesn't check what the model sends. Validate the arguments in your own code before you act on them.</li>
+<li>Providers change their formats and limits. If a request is rejected, compare it with the provider's current API reference.</li>
+</ul></section>
+</main>
+<footer><p>Independent project. Not affiliated with OpenAI or Anthropic. Everything runs in your browser. Open source under MIT. <a href="https://github.com/agentictools/agentictools.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
