@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://agentictools.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4d03f'/%3E%3Cpath d='M12 7q-4 0-4 4v2q0 3-3 3 3 0 3 3v2q0 4 4 4M20 7q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4' fill='none' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>agentictools</strong> <span>Write and check the tool definitions that language models call.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/agentictools/agentictools.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Tool definition builder</h1>
 <nav aria-label="Mode"><button type="button" id="mBuild" aria-pressed="true">Build</button><button type="button" id="mLint" aria-pressed="false">Check pasted JSON</button></nav></header>
 <main>
@@ -44,6 +52,37 @@
 <li>Providers change their formats and limits. If a request is rejected, compare it with the provider's current API reference.</li>
 </ul></section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is a tool definition?</h2><div>
+<p class="gd-lead">A language model can’t look up an order or check the weather on its own. Instead, you describe a function to it: its name, what it is for, and which values it takes. That description is the tool definition. The model reads it, decides when to call the function, and fills in the values.</p>
+<p>This page writes the definition from a form, in the format your provider expects. Paste an existing one into the checker and it points out mistakes that would cause a rejected request or a confused model.</p>
+<h3>Who it’s for</h3>
+<ul><li>Developers adding function calling to an app</li><li>People moving a tool from one provider to another</li><li>Anyone puzzled by a schema error</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Name and describe the tool</h3><p>Say what it does and when to use it. The model relies on this text to choose.</p></li>
+<li><h3>Add the parameters</h3><p>Give each one a type and a description. List allowed values if only a few make sense.</p></li>
+<li><h3>Choose a format</h3><p>OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, or plain JSON Schema.</p></li>
+<li><h3>Copy, or check your own</h3><p>The checker accepts one tool, a list, or a whole request with a <code>tools</code> list.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Finding what’s wrong</h3><p class="gd-l">You enter</p><pre tabindex="0">{ "name": "get weather",
+  "input_schema": {
+    "type": "object",
+    "properties": { "days": { "type": "int" } },
+    "required": ["city"] } }</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">name: no spaces allowed
+description: missing
+required: "city" isn’t listed in properties
+days.type: "int" isn’t a JSON Schema type</pre></div>
+<div class="gd-ex"><h3>A better description</h3><p class="gd-l">You enter</p><pre tabindex="0">Weak: “Searches orders.”</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Clear: “Find a customer’s past orders. Use this when someone asks about the status or contents of an order.”</pre><p>The second version says when to call the tool, not only what it does.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Do the providers use different schemas?</h3>
+<p>The schema for the parameters is the same. Only the wrapper around it changes, which is why you can switch formats without filling in the form again.</p>
+<h3>Can I nest objects?</h3>
+<p>The form makes flat parameters. You can choose an object type, but you add its inner fields by hand after copying.</p>
+<h3>Is the model guaranteed to send valid values?</h3>
+<p>Don’t rely on it. Check the arguments in your own code before acting on them.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Independent project. Not affiliated with OpenAI or Anthropic. Everything runs in your browser. Open source under MIT. <a href="https://github.com/agentictools/agentictools.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
